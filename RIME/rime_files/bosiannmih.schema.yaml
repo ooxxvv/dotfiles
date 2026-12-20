@@ -7,10 +7,10 @@ schema:
   author: "劉重次 / 泰瑞系列中文輸入法對照表 / ooxxvv "
   description: bô-siánn-mih (嘸蝦米)
 
-# 預設模式為中文，用系統內建的美式鍵盤來輸入英文
+# 預設模式為英文
 switches:
   - name: ascii_mode
-    reset: 0
+    reset: 1
 
 engine:
   processors:
@@ -36,15 +36,15 @@ recognizer:
     email: "^[A-Za-z][-_.0-9A-Za-z]*@.*$"
     url: "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$|^[a-z]+[.].+$"
 
-# 雖然大寫字母不能當做字根，但仍然把大寫字母放進 alphabet 列表中，
-# 這會讓任何有包含大寫字母的單字直接輸入成為英文，以減少切換中英模式的次數，
-# (可以用iPhone 這個字來測試不放大寫字母的效果)
-# 小於五碼有包含大寫的字，用空白鍵或 Enter 都會輸出英文，
+# 大寫字母不放進 alphabet 列表（2026-12-20 修改）：
+# 大寫開頭的字（例如 D12、SAP）會直接輸出英文，不進入組字。
+# 代價：小寫開頭夾大寫的字（例如 iPhone、abapGit）在中文模式下會被拆開，
+#       需先切到英文模式再打。
 # 小於五碼的全小寫英文字，用空白鍵會輸出中文，用 Enter 會輸出英文。
 # 例如：we+空白鍵會輸出「武」，we+Enter 會輸出「we」
-#       We+空白鍵會輸出「We」，We+Enter 也會輸出「We」
+# 原設定：alphabet: "abcdefghijklmnopqrstuvwxyz.,'[]ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 speller:
-  alphabet: "abcdefghijklmnopqrstuvwxyz.,'[]ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  alphabet: "abcdefghijklmnopqrstuvwxyz.,'[]"
   max_code_length: 5
   auto_select: false
   use_space: true
