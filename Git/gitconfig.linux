@@ -1,5 +1,11 @@
 [core]
   editor = vim
+  # 換行：git 不做任何轉換，檔案照 repo 裡的原樣進出
+  # - ABAP repo（abapGit）：CRLF / LF 由 SAP 決定，轉換會讓 abapGit 比對出整檔差異
+  # - 其他 repo 要統一 LF 時，用各 repo 的 .gitattributes（* text=auto eol=lf）
+  autocrlf = false
+  # diff 不把行尾的 CR（CRLF 檔）標成多餘空白
+  whitespace = cr-at-eol
 [merge]
   tool = vimdiff
 [diff]
